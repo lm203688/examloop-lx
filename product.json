@@ -20,7 +20,7 @@
     "Local IndexedDB storage with CSV/JSON export"
   ],
   "facts": [
-    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
     { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
     { "label": "Export", "value": "CSV / JSON of your question bank" },
     { "label": "Price", "value": "$24 one-time (Pro); Free tier with soft monthly limits" },
@@ -38,13 +38,13 @@
   "faq": [
     { "q": "Does it grade open-ended answers?", "a": "No. v1 uses multiple choice, so grading is instant and honest. Open-ended grading is out of scope." },
     { "q": "Is the review system real spaced repetition?", "a": "It uses a simple Leitner box system: misses return sooner, correct answers return less often. It is not a laboratory-grade scheduler, and it runs entirely in your browser." },
-    { "q": "Where is my bank stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your bank never leaves your device." },
+    { "q": "Where is my bank stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; question generation sends only the pasted material from your browser to your provider." },
     { "q": "What does Pro cost?", "a": "$24 one-time, no subscription." }
   ],
   "differentiator": "One-time price + local question bank + timed papers + Leitner review of your own material, with BYOK generation.",
   "keywords": ["exam", "study", "questions", "practice", "quiz", "spaced repetition", "review", "local", "privacy"],
   "jsonldType": "SoftwareApplication",
-  "social": "ExamLoop: local question bank, timed papers and Leitner review, $24 once, zero upload.",
+  "social": "ExamLoop: local question bank, timed papers and Leitner review, $24 once, local-first.",
   "ai": "Google Gemini (bring your own key)",
   "crossLinks": [
     { "name": "CourseKit (course outline, slides and quiz)", "url": "", "note": "link added at release" },
