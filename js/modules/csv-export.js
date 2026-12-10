@@ -27,7 +27,7 @@ export function makeCsvExport(config, ctx) {
   const cfg = config || {};
   function esc(v) {
     const s = v === null || v === undefined ? '' : String(v);
-    return /",\r\n/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   async function loadRows() {
     if (typeof cfg.rows === 'function') return cfg.rows();
