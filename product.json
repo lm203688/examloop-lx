@@ -1,0 +1,53 @@
+{
+  "name": "ExamLoop",
+  "shortName": "ExamLoop",
+  "tagline": "Question bank, timed papers, Leitner review",
+  "description": "Build your own question bank, generate timed mock papers, get feedback, and review misses with Leitner spaced repetition. Works offline, bring your own Gemini key. No servers, no accounts, no telemetry.",
+  "theme": "#ea580c",
+  "category": "Productivity",
+  "price": "24",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Up to 20 hand-written questions/month + AI generation", "aiLimit": "up to 20 AI generations/month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$24 once" },
+  "features": [
+    "Local question bank with topic, difficulty and explanation",
+    "Generate questions from your own notes (your own Gemini key)",
+    "Build and take a timed paper with a progress bar",
+    "Feedback shows what you missed, with the right answer",
+    "Leitner spaced repetition brings misses back at the right time",
+    "Local IndexedDB storage with CSV/JSON export"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "CSV / JSON of your question bank" },
+    { "label": "Price", "value": "$24 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "ExamLoop vs exam-prep SaaS",
+    "headers": ["ExamLoop", "Exam-prep SaaS"],
+    "rows": [
+      ["$24 once", "$15–40+/month (typical subscription)"],
+      ["Your own bank + your own notes", "Fixed question packs"],
+      ["Local-only, nothing uploaded", "Questions and answers on their cloud"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it grade open-ended answers?", "a": "No. v1 uses multiple choice, so grading is instant and honest. Open-ended grading is out of scope." },
+    { "q": "Is the review system real spaced repetition?", "a": "It uses a simple Leitner box system: misses return sooner, correct answers return less often. It is not a laboratory-grade scheduler, and it runs entirely in your browser." },
+    { "q": "Where is my bank stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your bank never leaves your device." },
+    { "q": "What does Pro cost?", "a": "$24 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local question bank + timed papers + Leitner review of your own material, with BYOK generation.",
+  "keywords": ["exam", "study", "questions", "practice", "quiz", "spaced repetition", "review", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "ExamLoop: local question bank, timed papers and Leitner review, $24 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "CourseKit (course outline, slides and quiz)", "url": "", "note": "link added at release" },
+    { "name": "Notion study-notes template", "url": "", "note": "link added at release" }
+  ]
+}
