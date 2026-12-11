@@ -1,6 +1,15 @@
 {
   "name": "ExamLoop",
-  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "exam"],
+  "modules": [
+    "pro",
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "exam"
+  ],
   "primaryTab": "exam",
   "modulesCfg": {
     "db": {
@@ -12,8 +21,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "topic", "keyPath": "topic" },
-            { "name": "createdAt", "keyPath": "createdAt" }
+            {
+              "name": "topic",
+              "keyPath": "topic"
+            },
+            {
+              "name": "createdAt",
+              "keyPath": "createdAt"
+            }
           ]
         },
         {
@@ -21,8 +36,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "topic", "keyPath": "topic" },
-            { "name": "createdAt", "keyPath": "createdAt" }
+            {
+              "name": "topic",
+              "keyPath": "topic"
+            },
+            {
+              "name": "createdAt",
+              "keyPath": "createdAt"
+            }
           ]
         }
       ]
@@ -30,14 +51,46 @@
     "stats": {
       "source": "papers",
       "metrics": [
-        { "key": "count", "label": "Papers taken", "op": "count" },
-        { "key": "avgScore", "label": "Avg score %", "op": "avg", "field": "scorePct" },
-        { "key": "best", "label": "Best %", "op": "max", "field": "scorePct" }
+        {
+          "key": "count",
+          "label": "Papers taken",
+          "op": "count"
+        },
+        {
+          "key": "avgScore",
+          "label": "Avg score %",
+          "op": "avg",
+          "field": "scorePct"
+        },
+        {
+          "key": "best",
+          "label": "Best %",
+          "op": "max",
+          "field": "scorePct"
+        }
       ],
-      "table": { "title": "By topic", "columns": ["Topic", "Papers"], "rows": "cat", "groupBy": "topic", "sumField": "id" }
+      "table": {
+        "title": "By topic",
+        "columns": [
+          "Topic",
+          "Papers"
+        ],
+        "rows": "cat",
+        "groupBy": "topic",
+        "sumField": "id"
+      }
     },
     "csv-export": {
-      "columns": ["id", "q", "options", "answer", "topic", "level", "explanation", "createdAt"],
+      "columns": [
+        "id",
+        "q",
+        "options",
+        "answer",
+        "topic",
+        "level",
+        "explanation",
+        "createdAt"
+      ],
       "source": "questions",
       "fileName": "examloop-questions.csv",
       "jsonFileName": "examloop-questions.json"
@@ -45,22 +98,87 @@
     "settings": {
       "storageKey": "examloop_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "examloop_ai_", "max": 20 }
+    "limit": {
+      "prefix": "examloop_ai_",
+      "max": 20
+    }
   },
   "ai": {
     "prompt": "You are an exam question writer. From the material the user pastes, write multiple-choice questions suitable for a study paper. Respond with JSON only, no markdown fences, using exactly this shape: {\"questions\": [{\"q\": question text, \"options\": [\"A\", \"B\", \"C\", \"D\"], \"answer\": the correct option text, \"topic\": short topic, \"level\": 1 to 5, \"explain\": one sentence why the answer is correct}]} where \"questions\" has 4 objects. Keep every field in plain English. JSON only.",
-    "required": ["questions"],
+    "required": [
+      "questions"
+    ],
     "mock": {
       "questions": [
-        { "q": "What does a question bank primarily hold?", "options": ["Answers only", "Reusable questions with answers", "Timetables", "Blank pages"], "answer": "Reusable questions with answers", "topic": "basics", "level": 1, "explain": "A bank is a store of reusable items." },
-        { "q": "A timed paper limits which resource?", "options": ["Answers", "Time", "Topics", "Options"], "answer": "Time", "topic": "basics", "level": 2, "explain": "Timing constrains the session." },
-        { "q": "Leitner review resurfaces which items first?", "options": ["Random items", "Recently missed items", "New items", "None"], "answer": "Recently missed items", "topic": "review", "level": 3, "explain": "Missed items return sooner." },
-        { "q": "Level is used to group items by?", "options": ["Difficulty", "Date", "Author", "Color"], "answer": "Difficulty", "topic": "basics", "level": 2, "explain": "Level approximates difficulty." }
+        {
+          "q": "What does a question bank primarily hold?",
+          "options": [
+            "Answers only",
+            "Reusable questions with answers",
+            "Timetables",
+            "Blank pages"
+          ],
+          "answer": "Reusable questions with answers",
+          "topic": "basics",
+          "level": 1,
+          "explain": "A bank is a store of reusable items."
+        },
+        {
+          "q": "A timed paper limits which resource?",
+          "options": [
+            "Answers",
+            "Time",
+            "Topics",
+            "Options"
+          ],
+          "answer": "Time",
+          "topic": "basics",
+          "level": 2,
+          "explain": "Timing constrains the session."
+        },
+        {
+          "q": "Leitner review resurfaces which items first?",
+          "options": [
+            "Random items",
+            "Recently missed items",
+            "New items",
+            "None"
+          ],
+          "answer": "Recently missed items",
+          "topic": "review",
+          "level": 3,
+          "explain": "Missed items return sooner."
+        },
+        {
+          "q": "Level is used to group items by?",
+          "options": [
+            "Difficulty",
+            "Date",
+            "Author",
+            "Color"
+          ],
+          "answer": "Difficulty",
+          "topic": "basics",
+          "level": 2,
+          "explain": "Level approximates difficulty."
+        }
       ]
     }
   },
@@ -68,5 +186,8 @@
     "name": "ExamLoop",
     "body": "<p>ExamLoop is a local question bank and timed paper generator. Add questions by hand or generate them from your own notes, build a timed paper, take it, see what you missed, and let Leitner spaced repetition bring the misses back at the right time. No servers, no accounts, no telemetry — everything stays on your device.</p><h3>AI</h3><p>Question generation uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Review</h3><p>Review uses a simple Leitner box system. Items you miss go to an earlier box and come back sooner; items you get right move later and return less often. It is not a laboratory-grade scheduler, and it works entirely in your browser.</p><h3>Limits</h3><p>Free plan allows up to 20 hand-written questions per month and 20 AI generations per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 does not host courses or publish results to anyone.</p>"
   },
-  "vendorFsrs": false
+  "vendorFsrs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8nrzz7q2k8adk2ztp5d7g",
+  "proKey": "examloop",
+  "proPrice": "$24"
 }
