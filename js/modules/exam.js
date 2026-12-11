@@ -37,8 +37,8 @@ export function makeExam(config, ctx) {
   }
 
   async function addQuestion(q) {
-    if (!manualLimit.canUse()) {
-      return { ok: false, error: 'Question limit reached for this month (up to ' + manualLimit.max + ' hand-written). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !manualLimit.canUse()) {
+      return { ok: false, error: 'Question limit reached for this month (up to ' + manualLimit.max + ' hand-written). Pro removes the limit.' };
     }
     if (!q.q || !Array.isArray(q.options) || q.options.length < 2 || !q.answer) return { ok: false, error: 'Enter a question, at least two options, and the correct answer.' };
     manualLimit.recordUsage();
@@ -56,13 +56,13 @@ export function makeExam(config, ctx) {
     if (!text) return { ok: false, error: 'Paste some material first.' };
     if (opts.mock) {
       const arr = ((cfg.ai && cfg.ai.mock && cfg.ai.mock.questions) || []);
-      if (!aiLimit.canUse()) return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit — coming soon.' };
+      if (!ctx.pro.isPro() && !aiLimit.canUse()) return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
       aiLimit.recordUsage();
       const clean = normalize(arr);
       for (const q of clean) await ctx.db.add('questions', q);
       return { ok: true, data: clean };
     }
-    if (!aiLimit.canUse()) return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !aiLimit.canUse()) return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     const key = (ctx.settings && ctx.settings.getKey()) || '';
     const r = await ctx.gemini.extract(text, { apiKey: key, provider: 'gemini' });
     if (!r.ok) return r;
@@ -131,7 +131,7 @@ export function makeExam(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Question bank and timed papers</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($24) — coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($24)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Add a question</h3>' +
@@ -173,6 +173,8 @@ export function makeExam(config, ctx) {
       '<div class="panel narrow"><h3>Papers</h3><div data-x="papers"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
     let active = null;
     let activeAnswers = [];
     let activeTimer = null;
